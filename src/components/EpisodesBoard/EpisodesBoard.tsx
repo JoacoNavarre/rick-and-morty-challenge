@@ -1,6 +1,6 @@
 "use client";
 
-import type { Character } from "@/types/rickAndMorty";
+import type { Character } from "@/domain/character";
 import { useEpisodeComparison } from "@/hooks/useEpisodeComparison";
 import { EpisodeList } from "@/components/EpisodeList/EpisodeList";
 import styles from "./EpisodesBoard.module.css";

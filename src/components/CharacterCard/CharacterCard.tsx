@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Character } from "@/types/rickAndMorty";
+import type { Character } from "@/domain/character";
 import { StatusDot } from "@/components/StatusDot/StatusDot";
 import styles from "./CharacterCard.module.css";
 

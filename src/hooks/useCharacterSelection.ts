@@ -3,10 +3,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { queryKeys } from "@/lib/api/queryKeys";
-import type { Character, Slot } from "@/types/rickAndMorty";
-
-type SelectedIds = Record<Slot, number | null>;
+import type { Character } from "@/domain/character";
+import { EMPTY_SELECTION, selectIn, type Selection, type Slot } from "@/domain/comparison";
+import { queryKeys } from "./queryKeys";
 
 const PARAM: Record<Slot, string> = { 1: "c1", 2: "c2" };
 
@@ -15,19 +14,11 @@ function parseId(value: string | null): number | null {
   return value && Number.isInteger(id) && id > 0 ? id : null;
 }
 
-function readIds(params: URLSearchParams): SelectedIds {
+function readIds(params: URLSearchParams): Selection {
   const first = parseId(params.get(PARAM[1]));
   const second = parseId(params.get(PARAM[2]));
   // The same character can't be both sides of a comparison.
   return { 1: first, 2: second === first ? null : second };
-}
-
-/** Pure state transition for picking a character, exported for clarity and reuse. */
-export function selectIn(ids: SelectedIds, slot: Slot, id: number): SelectedIds {
-  const other: Slot = slot === 1 ? 2 : 1;
-  if (ids[other] === id) return ids;
-  // Clicking the selected card again deselects it.
-  return { ...ids, [slot]: ids[slot] === id ? null : id };
 }
 
 /**
@@ -40,7 +31,7 @@ export function useCharacterSelection() {
   const router = useRouter();
   const pathname = usePathname();
   const queryClient = useQueryClient();
-  const [ids, setIds] = useState<SelectedIds>(() => readIds(searchParams));
+  const [ids, setIds] = useState<Selection>(() => readIds(searchParams));
 
   useEffect(() => {
     const params = new URLSearchParams(searchParams.toString());
@@ -63,7 +54,7 @@ export function useCharacterSelection() {
     [queryClient],
   );
 
-  const clear = useCallback(() => setIds({ 1: null, 2: null }), []);
+  const clear = useCallback(() => setIds(EMPTY_SELECTION), []);
 
   return { ids, select, clear };
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import type { Character, CharacterFilters as Filters, Slot } from "@/types/rickAndMorty";
+import { EMPTY_FILTERS, type Character, type CharacterFilters as Filters } from "@/domain/character";
+import type { Slot } from "@/domain/comparison";
 import { useCharacters } from "@/hooks/useCharacters";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { CharacterCard } from "@/components/CharacterCard/CharacterCard";
@@ -21,14 +22,14 @@ const SKELETON_CARDS = 6;
 
 export function CharacterPanel({ slot, selectedId, otherSelectedId, onSelect }: CharacterPanelProps) {
   const [page, setPage] = useState(1);
-  const [filters, setFilters] = useState<Required<Filters>>({ name: "", status: "", species: "" });
+  const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS);
   const debouncedFilters = useDebouncedValue(filters);
   const { data, isPending, isError, isFetching, isPlaceholderData, refetch } = useCharacters(page, debouncedFilters);
 
   const titleId = `character-${slot}-title`;
   const otherSlot = slot === 1 ? 2 : 1;
 
-  const handleFiltersChange = (next: Required<Filters>) => {
+  const handleFiltersChange = (next: Filters) => {
     setFilters(next);
     setPage(1);
   };
@@ -39,7 +40,7 @@ export function CharacterPanel({ slot, selectedId, otherSelectedId, onSelect }: 
         <h2 id={titleId} className={styles.title}>
           Character <span className={styles.number}>#{slot}</span>
         </h2>
-        {data && <span className={styles.count}>{data.info.count} found</span>}
+        {data && <span className={styles.count}>{data.totalCount} found</span>}
       </header>
 
       <CharacterFilters idPrefix={`character-${slot}`} value={filters} onChange={handleFiltersChange} />
@@ -59,11 +60,11 @@ export function CharacterPanel({ slot, selectedId, otherSelectedId, onSelect }: 
           </div>
         )}
 
-        {data?.results.length === 0 && (
+        {data?.items.length === 0 && (
           <p className={styles.message}>No characters match your search.</p>
         )}
 
-        {data?.results.map((character) => (
+        {data?.items.map((character) => (
           <CharacterCard
             key={character.id}
             character={character}
@@ -78,7 +79,7 @@ export function CharacterPanel({ slot, selectedId, otherSelectedId, onSelect }: 
         <Pagination
           label={`Character #${slot} pages`}
           page={page}
-          totalPages={data.info.pages}
+          totalPages={data.totalPages}
           onPageChange={setPage}
           disabled={isFetching}
         />

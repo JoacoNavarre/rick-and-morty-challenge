@@ -1,5 +1,6 @@
 import Image from "next/image";
-import type { Character, Slot } from "@/types/rickAndMorty";
+import type { Character } from "@/domain/character";
+import type { Slot } from "@/domain/comparison";
 import styles from "./SelectionBar.module.css";
 
 interface SelectionBarProps {

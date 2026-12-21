@@ -1,10 +1,10 @@
-import type { CharacterFilters as Filters, CharacterStatus } from "@/types/rickAndMorty";
+import type { CharacterFilters as Filters, CharacterStatus } from "@/domain/character";
 import styles from "./CharacterFilters.module.css";
 
 interface CharacterFiltersProps {
   idPrefix: string;
-  value: Required<Filters>;
-  onChange: (value: Required<Filters>) => void;
+  value: Filters;
+  onChange: (value: Filters) => void;
 }
 
 const STATUS_OPTIONS: { value: CharacterStatus | ""; label: string }[] = [

@@ -1,4 +1,4 @@
-import type { CharacterFilters } from "@/types/rickAndMorty";
+import type { CharacterFilters } from "@/domain/character";
 
 export const queryKeys = {
   characters: (page: number, filters: CharacterFilters) => ["characters", page, filters] as const,

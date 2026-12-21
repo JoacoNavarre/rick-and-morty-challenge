@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { Episode } from "@/types/rickAndMorty";
+import type { Episode } from "@/domain/episode";
 import styles from "./EpisodeList.module.css";
 
 interface EpisodeListProps {
@@ -29,9 +29,9 @@ export function EpisodeList({ id, title, episodes, isLoading = false, emptyMessa
         <ol className={styles.list}>
           {episodes.map((episode) => (
             <li key={episode.id} className={styles.item}>
-              <span className={styles.code}>{episode.episode}</span>
+              <span className={styles.code}>{episode.code}</span>
               <span className={styles.name}>{episode.name}</span>
-              <time className={styles.date}>{episode.air_date}</time>
+              <time className={styles.date}>{episode.airDate}</time>
             </li>
           ))}
         </ol>
