@@ -35,9 +35,9 @@ npm run build
 - **Validación**: las secciones de episodios no se muestran hasta tener un personaje seleccionado en cada lado; el mensaje indica cuál falta.
 
 **Extras (Plus)**
-- 🔍 Búsqueda por nombre (con debounce) y filtro por status en cada panel.
+- 🔍 Búsqueda por nombre (con debounce) y filtros por status y por especie en cada panel, independientes entre sí. El filtro de especie de la API es parcial: "Human" también trae "Humanoid".
 - 🔗 La comparación vive en la URL (`?c1=1&c2=2`): sobrevive a un reload y se puede compartir como link.
-- ⇄ Botón para intercambiar los personajes y botón para limpiar la selección.
+- Barra con la comparación actual y botón para limpiar la selección.
 - 🚫 No se puede elegir el mismo personaje en ambos lados (la card del otro panel queda deshabilitada con "Selected as #N").
 - 🔁 Click en una card seleccionada la deselecciona.
 - ⚡ Todos los episodios de ambos personajes se traen en **un solo request** (`/episode/[1,2,3]`) y se cachean (`staleTime: Infinity`, los episodios no cambian). Al seleccionar desde la lista, el personaje se siembra en la caché: no hay request extra.
@@ -57,7 +57,7 @@ src/
 │   ├── CharacterCard/
 │   ├── CharacterFilters/
 │   ├── Pagination/
-│   ├── SelectionBar/         # resumen de la comparación, swap y clear
+│   ├── SelectionBar/         # resumen de la comparación y clear
 │   ├── EpisodesBoard/        # validación + las tres secciones
 │   ├── EpisodeList/
 │   ├── StatusDot/
@@ -77,13 +77,13 @@ src/
 
 ## Tests
 
-43 tests en 7 archivos:
+44 tests en 7 archivos:
 
 - `compareEpisodes.test.ts`: parseo de ids, división en tres grupos, casos borde (sin episodios, sin compartidos, duplicados).
 - `api.test.ts`: construcción de query params, 404 → vacío, errores, request único de episodios y normalización de respuesta.
 - `useCharacterSelection.test.ts`: transición de estado de la selección.
 - `CharacterCard`, `Pagination`, `EpisodeList`: render, interacción y estados.
-- `CharacterComparator.test.tsx` (integración, con una API falsa): listados, validación antes de seleccionar, las tres listas con los episodios correctos, mismo personaje bloqueado, deselección, URL (restaurar y swap), clear, paginación independiente, búsqueda sin resultados y retry ante error.
+- `CharacterComparator.test.tsx` (integración, con una API falsa): listados, validación antes de seleccionar, las tres listas con los episodios correctos, mismo personaje bloqueado, deselección, restaurar desde la URL, clear, paginación independiente, filtro por especie, búsqueda sin resultados y retry ante error.
 
 ## Deploy
 

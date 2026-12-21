@@ -15,6 +15,7 @@ export async function getCharacters(
   const name = filters.name?.trim();
   if (name) params.set("name", name);
   if (filters.status) params.set("status", filters.status);
+  if (filters.species) params.set("species", filters.species);
 
   try {
     return await fetchJson<Paginated<Character>>(`/character/?${params}`, { signal });

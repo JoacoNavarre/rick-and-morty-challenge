@@ -21,7 +21,7 @@ const SKELETON_CARDS = 6;
 
 export function CharacterPanel({ slot, selectedId, otherSelectedId, onSelect }: CharacterPanelProps) {
   const [page, setPage] = useState(1);
-  const [filters, setFilters] = useState<Required<Filters>>({ name: "", status: "" });
+  const [filters, setFilters] = useState<Required<Filters>>({ name: "", status: "", species: "" });
   const debouncedFilters = useDebouncedValue(filters);
   const { data, isPending, isError, isFetching, isPlaceholderData, refetch } = useCharacters(page, debouncedFilters);
 

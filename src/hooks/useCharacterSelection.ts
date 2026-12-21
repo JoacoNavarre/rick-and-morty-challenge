@@ -63,8 +63,7 @@ export function useCharacterSelection() {
     [queryClient],
   );
 
-  const swap = useCallback(() => setIds((current) => ({ 1: current[2], 2: current[1] })), []);
   const clear = useCallback(() => setIds({ 1: null, 2: null }), []);
 
-  return { ids, select, swap, clear };
+  return { ids, select, clear };
 }

@@ -22,18 +22,20 @@ describe("getCharacters", () => {
     expect(page.results).toEqual([rick]);
   });
 
-  it("sends trimmed name and status filters, and leaves out empty ones", async () => {
+  it("sends trimmed name, status and species filters, and leaves out empty ones", async () => {
     const fetchMock = mockFetch(jsonResponse(makePage([])));
-    await getCharacters(1, { name: "  rick ", status: "Dead" });
+    await getCharacters(1, { name: "  rick ", status: "Dead", species: "Mythological Creature" });
     const url = requestedUrl(fetchMock);
     expect(url.searchParams.get("name")).toBe("rick");
     expect(url.searchParams.get("status")).toBe("Dead");
+    expect(url.searchParams.get("species")).toBe("Mythological Creature");
 
     fetchMock.mockResolvedValue(jsonResponse(makePage([])));
-    await getCharacters(1, { name: "   ", status: "" });
+    await getCharacters(1, { name: "   ", status: "", species: "" });
     const second = new URL(fetchMock.mock.calls[1][0] as string);
     expect(second.searchParams.has("name")).toBe(false);
     expect(second.searchParams.has("status")).toBe(false);
+    expect(second.searchParams.has("species")).toBe(false);
   });
 
   it("treats the API's 404 (no matches) as an empty page", async () => {

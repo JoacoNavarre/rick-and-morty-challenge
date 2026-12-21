@@ -5,7 +5,6 @@ import styles from "./SelectionBar.module.css";
 interface SelectionBarProps {
   first?: Character;
   second?: Character;
-  onSwap: () => void;
   onClear: () => void;
 }
 
@@ -27,21 +26,14 @@ function Pick({ slot, character }: { slot: Slot; character?: Character }) {
   );
 }
 
-export function SelectionBar({ first, second, onSwap, onClear }: SelectionBarProps) {
+export function SelectionBar({ first, second, onClear }: SelectionBarProps) {
   const hasAny = Boolean(first || second);
   return (
     <div className={styles.bar} aria-label="Current comparison" role="group">
       <Pick slot={1} character={first} />
-      <button
-        type="button"
-        className={styles.swap}
-        onClick={onSwap}
-        disabled={!hasAny}
-        aria-label="Swap characters"
-        title="Swap characters"
-      >
-        ⇄
-      </button>
+      <span className={styles.versus} aria-hidden="true">
+        VS
+      </span>
       <Pick slot={2} character={second} />
       <button type="button" className={styles.clear} onClick={onClear} disabled={!hasAny}>
         Clear

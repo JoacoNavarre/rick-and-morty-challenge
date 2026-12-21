@@ -9,7 +9,9 @@ import { CharacterComparator } from "./CharacterComparator";
 vi.mock("next/navigation", async () => (await import("@/test/navigationMock")).nextNavigationMock);
 
 const summer = makeCharacter({ id: 3, name: "Summer Smith", status: "Alive", episodeIds: [6] });
-const characters = [rick, morty, birdperson, summer];
+// Only reachable through filters: it is on no unfiltered page.
+const squanchy = makeCharacter({ id: 4, name: "Squanchy", species: "Alien", episodeIds: [7] });
+const characters = [rick, morty, birdperson, summer, squanchy];
 
 /** A fake of the parts of the Rick and Morty API the app uses. */
 function fakeApi(input: RequestInfo | URL) {
@@ -18,8 +20,13 @@ function fakeApi(input: RequestInfo | URL) {
 
   if (path === "/character/") {
     const name = url.searchParams.get("name")?.toLowerCase();
-    if (name) {
-      const matches = characters.filter((c) => c.name.toLowerCase().includes(name));
+    const species = url.searchParams.get("species")?.toLowerCase();
+    if (name || species) {
+      // Like the real API, filters match partially and case-insensitively.
+      const matches = characters.filter(
+        (c) =>
+          (!name || c.name.toLowerCase().includes(name)) && (!species || c.species.toLowerCase().includes(species)),
+      );
       return matches.length ? jsonResponse(makePage(matches)) : jsonResponse({ error: "There is nothing here" }, 404);
     }
     const page = Number(url.searchParams.get("page"));
@@ -148,17 +155,12 @@ describe("CharacterComparator", () => {
     expect(navigation.getSearch()).toBe("");
   });
 
-  it("restores a comparison from the URL and can swap the sides", async () => {
-    navigation.setSearch("c1=1&c2=2");
-    const user = userEvent.setup();
+  it("restores a comparison from the URL", async () => {
+    navigation.setSearch("c1=2&c2=1");
     renderWithClient(<CharacterComparator />);
 
-    await waitFor(() => expect(episodeIn(/character #2 - only episodes/i)).toHaveLength(1));
-
-    await user.click(screen.getByRole("button", { name: "Swap characters" }));
-
-    expect(navigation.getSearch()).toBe("c1=2&c2=1");
     await waitFor(() => expect(episodeIn(/character #1 - only episodes/i)).toEqual(["S01E05Episode 5December 2, 2013"]));
+    expect(within(panel(1)).getByRole("button", { name: /morty smith/i })).toHaveAttribute("aria-pressed", "true");
   });
 
   it("clears the comparison", async () => {
@@ -195,6 +197,20 @@ describe("CharacterComparator", () => {
     await user.clear(search);
     await user.type(search, "zzz");
     expect(await within(panel(1)).findByText("No characters match your search.", {}, { timeout: 2000 })).toBeInTheDocument();
+  });
+
+  it("filters each panel by species", async () => {
+    const user = userEvent.setup();
+    renderWithClient(<CharacterComparator />);
+
+    await within(panel(2)).findByRole("button", { name: /rick sanchez/i });
+    await user.selectOptions(within(panel(2)).getByRole("combobox", { name: /filter by species/i }), "Alien");
+
+    expect(await within(panel(2)).findByRole("button", { name: /squanchy/i }, { timeout: 2000 })).toBeInTheDocument();
+    await waitFor(() => expect(within(panel(2)).queryByRole("button", { name: /rick sanchez/i })).not.toBeInTheDocument());
+    // The other panel keeps its own filters.
+    expect(within(panel(1)).getByRole("button", { name: /rick sanchez/i })).toBeInTheDocument();
+    expect(fetchMock.mock.calls.some(([url]) => new URL(String(url)).searchParams.get("species") === "Alien")).toBe(true);
   });
 
   it("offers a retry when the characters can't be loaded", async () => {

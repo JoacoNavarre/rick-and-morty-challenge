@@ -36,6 +36,7 @@ export interface Paginated<T> {
 export interface CharacterFilters {
   name?: string;
   status?: CharacterStatus | "";
+  species?: string;
 }
 
 export type Slot = 1 | 2;

@@ -14,6 +14,20 @@ const STATUS_OPTIONS: { value: CharacterStatus | ""; label: string }[] = [
   { value: "unknown", label: "Unknown" },
 ];
 
+/** Species used by the API. Its filter matches partially: "Human" also returns "Humanoid". */
+const SPECIES_OPTIONS = [
+  "Human",
+  "Humanoid",
+  "Alien",
+  "Animal",
+  "Robot",
+  "Mythological Creature",
+  "Cronenberg",
+  "Poopybutthole",
+  "Disease",
+  "unknown",
+];
+
 export function CharacterFilters({ idPrefix, value, onChange }: CharacterFiltersProps) {
   return (
     <div className={styles.filters} role="search">
@@ -40,6 +54,22 @@ export function CharacterFilters({ idPrefix, value, onChange }: CharacterFilters
         {STATUS_OPTIONS.map((option) => (
           <option key={option.value} value={option.value}>
             {option.label}
+          </option>
+        ))}
+      </select>
+      <label className="visually-hidden" htmlFor={`${idPrefix}-species`}>
+        Filter by species
+      </label>
+      <select
+        id={`${idPrefix}-species`}
+        className={styles.select}
+        value={value.species}
+        onChange={(event) => onChange({ ...value, species: event.target.value })}
+      >
+        <option value="">Any species</option>
+        {SPECIES_OPTIONS.map((species) => (
+          <option key={species} value={species}>
+            {species === "unknown" ? "Unknown" : species}
           </option>
         ))}
       </select>
