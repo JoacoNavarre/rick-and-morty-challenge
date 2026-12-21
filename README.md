@@ -1,5 +1,7 @@
 # Rick & Morty Episode Matcher
 
+🔗 **Demo:** https://rick-and-morty-challenge-ten.vercel.app
+
 Challenge Frontend Developer (Next.js). Elegí un personaje en **Character #1** y otro en **Character #2** y la app muestra:
 
 - **Character #1 - Only Episodes**: episodios donde aparece solo el personaje #1.
@@ -87,4 +89,4 @@ src/
 
 ## Deploy
 
-Se puede deployar gratis en Vercel: importar el repo en [vercel.com/new](https://vercel.com/new), sin configuración extra.
+Deployado en Vercel: https://rick-and-morty-challenge-ten.vercel.app. Cada push a `main` redeploya automáticamente.
