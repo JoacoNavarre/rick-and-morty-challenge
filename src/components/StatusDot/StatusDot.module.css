@@ -1,0 +1,10 @@
+.dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+}
+.Alive { background: var(--alive); box-shadow: 0 0 6px var(--alive); }
+.Dead { background: var(--dead); }
+.unknown { background: var(--unknown); }

@@ -1,0 +1,26 @@
+.main {
+  width: min(1400px, 100%);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+.hero { margin-bottom: 1.5rem; }
+.heading {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: -0.02em;
+}
+.heading span {
+  color: var(--accent);
+  text-shadow: 0 0 22px var(--accent-glow);
+}
+.lead {
+  margin: 0.4rem 0 0;
+  color: var(--text-muted);
+}
+.footer {
+  margin-top: 2.5rem;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+.footer a { color: var(--accent); }

@@ -1,0 +1,36 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.board small {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.callout {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: calc(var(--radius) + 4px);
+}
+.callout p { margin: 0.25rem 0 0; }
+.calloutTitle {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+.retry {
+  margin-top: 0.75rem;
+  padding: 0.45rem 0.9rem;
+  font: inherit;
+  color: var(--bg);
+  background: var(--accent);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+@media (max-width: 960px) {
+  .board { grid-template-columns: 1fr; }
+}
